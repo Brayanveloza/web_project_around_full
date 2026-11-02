@@ -1,0 +1,28 @@
+.tooltip {
+  box-sizing: border-box;
+  width: 430px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 48px 36px;
+  background: #fff;
+  border-radius: 10px;
+  text-align: center;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.tooltip__icon {
+  width: 120px;
+  height: 120px;
+  display: block;
+}
+
+.tooltip__message {
+  margin: 0;
+  color: #000;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.2;
+}

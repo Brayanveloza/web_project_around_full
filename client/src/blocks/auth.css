@@ -1,0 +1,61 @@
+.auth {
+  max-width: 358px;
+  margin: 75px auto 0;
+  text-align: center;
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.auth__title {
+  margin: 0 0 40px;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth__input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 0;
+  outline: none;
+}
+
+.auth__input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.auth__button {
+  margin-top: 170px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 2px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.auth__button:hover {
+  opacity: 0.85;
+}
+
+.auth__text {
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+
+.auth__link {
+  color: #fff;
+  text-decoration: none;
+}
