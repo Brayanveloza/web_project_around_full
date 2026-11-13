@@ -1,4 +1,4 @@
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 
 // Inicio de sesión: tope bajo, es el blanco de los intentos de adivinar contraseñas
 export const signinLimiter = rateLimit({
