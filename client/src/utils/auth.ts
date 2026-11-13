@@ -1,14 +1,10 @@
-const BASE_URL = "https://se-register-api.en.tripleten-services.com/v1";
+import type { UserData } from "../types/types";
 
-interface AuthUserResponse {
-  data: {
-    _id: string;
-    email: string;
-  };
-}
+const BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 
 interface SignInResponse {
   token: string;
+  user: UserData;
 }
 
 async function checkResponse<T>(res: Response): Promise<T> {
@@ -19,15 +15,12 @@ async function checkResponse<T>(res: Response): Promise<T> {
   throw new Error(`Error: ${res.status}`);
 }
 
-export function register(
-  email: string,
-  password: string
-): Promise<AuthUserResponse> {
+export function register(email: string, password: string): Promise<UserData> {
   return fetch(`${BASE_URL}/signup`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
-  }).then((res) => checkResponse<AuthUserResponse>(res));
+  }).then((res) => checkResponse<UserData>(res));
 }
 
 export function authorize(
@@ -39,14 +32,4 @@ export function authorize(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
   }).then((res) => checkResponse<SignInResponse>(res));
-}
-
-export function checkToken(token: string): Promise<AuthUserResponse> {
-  return fetch(`${BASE_URL}/users/me`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-  }).then((res) => checkResponse<AuthUserResponse>(res));
 }

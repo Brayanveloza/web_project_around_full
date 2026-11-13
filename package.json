@@ -8,9 +8,15 @@
     "install:all": "npm install --prefix client && npm install --prefix server"
   },
   "dependencies": {
-    "cors": "^2.8.6"
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express-rate-limit": "^8.7.4",
+    "jsonwebtoken": "^9.0.3"
   },
   "devDependencies": {
-    "@types/cors": "^2.8.19"
+    "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/jsonwebtoken": "^9.0.10"
   }
 }

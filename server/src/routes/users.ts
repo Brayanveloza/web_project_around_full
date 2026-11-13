@@ -2,7 +2,6 @@ import { Router } from "express";
 import {
   getUsers,
   getUserById,
-  createUser,
   getCurrentUser,
   updateProfile,
   updateAvatar,
@@ -15,6 +14,5 @@ router.get("/me", getCurrentUser);
 router.patch("/me", updateProfile);
 router.patch("/me/avatar", updateAvatar);
 router.get("/:id", getUserById);
-router.post("/", createUser);
 
 export default router;

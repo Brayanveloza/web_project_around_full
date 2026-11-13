@@ -29,41 +29,35 @@ function App(): React.JSX.Element {
   const [isTooltipOpen, setIsTooltipOpen] = useState<boolean>(false);
   const [isTooltipSuccess, setIsTooltipSuccess] = useState<boolean>(false);
   const [tooltipMessage, setTooltipMessage] = useState<string>("");
-  const [userEmail, setUserEmail] = useState<string>("");
   const navigate = useNavigate();
 
-  // Al arrancar: verificar si hay un token guardado y si sigue siendo válido
-useEffect(() => {
-  const token = localStorage.getItem("jwt");
+  // Al arrancar: si hay token, GET /users/me lo valida y trae el perfil
+  useEffect(() => {
+    const token = localStorage.getItem("jwt");
 
-  if (!token) return;
+    if (!token) return;
 
-  (async () => {
-    try {
-      const { data } = await auth.checkToken(token);
-      setUserEmail(data.email);
-      setIsLoggedIn(true);
-    } catch (error) {
-      console.error(error);
-      localStorage.removeItem("jwt");
-    } finally {
-      setIsCheckingAuth(false);
-    }
-  })();
-}, []);
+    (async () => {
+      try {
+        const user = await api.getUserInfo();
+        setCurrentUser(user);
+        setIsLoggedIn(true);
+      } catch (error) {
+        console.error(error);
+        localStorage.removeItem("jwt");
+      } finally {
+        setIsCheckingAuth(false);
+      }
+    })();
+  }, []);
 
-  // Cargar usuario y tarjetas solo cuando hay sesión
+  // Cargar las tarjetas solo cuando hay sesión
   useEffect(() => {
     if (!isLoggedIn) return;
 
     (async () => {
       try {
-        const [userData, initialCards] = await Promise.all([
-          api.getUserInfo(),
-          api.getInitialCards(),
-        ]);
-
-        setCurrentUser(userData);
+        const initialCards = await api.getInitialCards();
         setCards(initialCards);
       } catch (error) {
         console.error(error);
@@ -161,11 +155,10 @@ useEffect(() => {
     password: string
   ): Promise<void> => {
     try {
-      const { token } = await auth.authorize(email, password);
+      const { token, user } = await auth.authorize(email, password);
       localStorage.setItem("jwt", token);
 
-      const { data } = await auth.checkToken(token);
-      setUserEmail(data.email);
+      setCurrentUser(user);
       setIsLoggedIn(true);
       navigate("/");
     } catch (error) {
@@ -180,7 +173,6 @@ useEffect(() => {
   const handleSignOut = (): void => {
     localStorage.removeItem("jwt");
     setIsLoggedIn(false);
-    setUserEmail("");
     setCurrentUser(null);
     setCards([]);
     navigate("/signin");
@@ -198,7 +190,7 @@ useEffect(() => {
       <div className="page__content">
         <Header
           isLoggedIn={isLoggedIn}
-          email={userEmail}
+          email={currentUser?.email ?? ""}
           onSignOut={handleSignOut}
         />
 
