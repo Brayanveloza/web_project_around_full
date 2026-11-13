@@ -14,7 +14,7 @@ export const signinLimiter = rateLimit({
 // Registro: ventana más larga y tope más bajo, crear cuentas no se hace seguido
 export const signupLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hora
-  limit: 5,
+  limit: 50,
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: {
