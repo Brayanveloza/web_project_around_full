@@ -1,46 +1,55 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useFormValidation } from "../../hooks/useFormValidation";
 
 interface LoginProps {
   onLogin: (email: string, password: string) => void;
 }
 
 function Login({ onLogin }: LoginProps): React.JSX.Element {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const { values, errors, isValid, handleChange } = useFormValidation({
+    email: "",
+    password: "",
+  });
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    onLogin(email, password);
+    if (!isValid) return;
+    onLogin(values.email.trim(), values.password);
   };
 
   return (
     <main className="auth">
       <h2 className="auth__title">Inicia sesión</h2>
 
-      <form className="auth__form" name="login-form" onSubmit={handleSubmit}>
+      <form
+        className="auth__form"
+        name="login-form"
+        onSubmit={handleSubmit}
+        noValidate
+      >
         <input
-          className="auth__input"
+          className={`auth__input ${errors.email ? "auth__input_type_error" : ""}`}
           name="email"
           type="email"
           placeholder="Correo electrónico"
           required
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
+          value={values.email}
+          onChange={handleChange}
         />
+        <span className="popup__input-error">{errors.email}</span>
 
         <input
-          className="auth__input"
+          className={`auth__input ${errors.password ? "auth__input_type_error" : ""}`}
           name="password"
           type="password"
           placeholder="Contraseña"
           required
-          minLength={8}
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
+          value={values.password}
+          onChange={handleChange}
         />
+        <span className="popup__input-error">{errors.password}</span>
 
-        <button className="auth__button" type="submit">
+        <button className="auth__button" type="submit" disabled={!isValid}>
           Inicia sesión
         </button>
       </form>

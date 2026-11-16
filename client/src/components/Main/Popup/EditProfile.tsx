@@ -1,20 +1,26 @@
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import CurrentUserContext from "../../../contexts/CurrentUserContext";
+import { useFormValidation } from "../../../hooks/useFormValidation";
 
 function EditProfile(): React.JSX.Element {
   const { currentUser, handleUpdateUser } = useContext(CurrentUserContext);
 
-  const [name, setName] = useState(currentUser?.name || "");
-  const [description, setDescription] = useState(
-    currentUser?.about || ""
+  // Los datos actuales ya son válidos, así que el botón empieza habilitado
+  const { values, errors, isValid, handleChange } = useFormValidation(
+    {
+      name: currentUser?.name || "",
+      description: currentUser?.about || "",
+    },
+    true,
   );
 
-  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
+    if (!isValid) return;
 
     handleUpdateUser({
-      name,
-      about: description,
+      name: values.name.trim(),
+      about: values.description.trim(),
     });
   };
 
@@ -29,39 +35,58 @@ function EditProfile(): React.JSX.Element {
       <label className="popup__field">
         <input
           id="profile-name"
-          className="popup__input popup__input_type_name"
+          className={`popup__input popup__input_type_name ${
+            errors.name ? "popup__input_type_error" : ""
+          }`}
           name="name"
           placeholder="Nombre"
           minLength={2}
-          maxLength={40}
+          maxLength={30}
           required
           type="text"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
+          value={values.name}
+          onChange={handleChange}
         />
-        <span className="popup__error" id="profile-name-error"></span>
+        <span
+          className={`popup__input-error ${errors.name ? "popup__input-error_active" : ""}`}
+          id="profile-name-error"
+        >
+          {errors.name}
+        </span>
       </label>
 
       <label className="popup__field">
         <input
           id="profile-description"
-          className="popup__input popup__input_type_description"
+          className={`popup__input popup__input_type_description ${
+            errors.description ? "popup__input_type_error" : ""
+          }`}
           name="description"
           placeholder="Acerca de mí"
           minLength={2}
-          maxLength={200}
+          maxLength={30}
           required
           type="text"
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
+          value={values.description}
+          onChange={handleChange}
         />
         <span
-          className="popup__error"
+          className={`popup__input-error ${
+            errors.description ? "popup__input-error_active" : ""
+          }`}
           id="profile-description-error"
-        ></span>
+        >
+          {errors.description}
+        </span>
       </label>
 
-      <button className="button popup__button" type="submit">
+      <button
+        className={`button popup__button ${
+          !isValid ? "popup__button_disabled" : ""
+        }`}
+        type="submit"
+        disabled={!isValid}
+      >
         Guardar
       </button>
     </form>
