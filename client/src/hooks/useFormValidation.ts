@@ -4,7 +4,6 @@ import type { ChangeEvent } from "react";
 type Values = Record<string, string>;
 type Errors = Record<string, string>;
 
-// Mensaje en español según la regla que falla
 function getMessage(input: HTMLInputElement): string {
   const { validity } = input;
 
